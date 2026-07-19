@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CdcOrderEvent",
+  "type": "object",
+  "required": ["event_id", "operation_type", "source_table", "event_timestamp", "payload"],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "UUID of the change event itself (idempotency key)"
+    },
+    "operation_type": {
+      "type": "string",
+      "enum": ["INSERT", "UPDATE", "DELETE"]
+    },
+    "source_table": {
+      "type": "string",
+      "const": "orders"
+    },
+    "event_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the change was committed in the source DB (event time, UTC)"
+    },
+    "payload": {
+      "type": "object",
+      "required": ["order_id"],
+      "properties": {
+        "order_id":     { "type": "string" },
+        "customer_id":  { "type": "string" },
+        "status":       { "type": "string", "enum": ["CREATED", "PAID", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "amount":       { "type": "number", "minimum": 0 },
+        "currency":     { "type": "string", "minLength": 3, "maxLength": 3 },
+        "updated_at":   { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

@@ -83,7 +83,7 @@ python simulate_events.py --events-per-second 20 --late-fraction 0.05
 
 Cluster needs `opencensus-ext-azure` installed for the metrics exporter.
 
-## The part interviewers actually ask about: late-arriving data
+## Late-arriving data
 
 **Scenario: an event arrives 8 minutes late.** An `UPDATE` to order `ord-123` was committed at `10:00:00` but only reaches Event Hub at `10:08:00` (network partition, producer retry backlog, whatever). What happens?
 
